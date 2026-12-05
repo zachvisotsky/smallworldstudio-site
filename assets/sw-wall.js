@@ -263,7 +263,8 @@
     var f = 0;
     var show = function () {
       var blank = f % 5 === 4;
-      var cur = blank ? -1 : (f * 5 + Math.floor(f / 5)) % frames.length;
+      var shown = f - Math.floor((f + 1) / 5);
+      var cur = blank ? -1 : (shown * 5) % frames.length;
       frames.forEach(function (im, i) { im.classList.toggle('is-on', i === cur); });
     };
     show();
