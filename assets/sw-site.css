@@ -102,7 +102,7 @@ html.sw-is-dark .sw-knob{transform:translateX(20px)}
   .sw-press{grid-template-columns:52px 96px minmax(0,1fr);gap:14px;font-size:18px}
   .sw-press img{width:96px;height:auto}
   .sw-thesis-h{font-size:38px;margin-bottom:48px}
-  .sw-email{font-size:36px}
+  .sw-email{font-size:7.6vw;white-space:nowrap;border-bottom-width:1.5px}
   .sw-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sw-meta .y{text-align:left}
 }
