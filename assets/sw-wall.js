@@ -43,8 +43,8 @@
 
   function measure() {
     var r = wall.getBoundingClientRect();
-    state.vw = r.width || 1440;
-    state.vh = r.height || 810;
+    state.vw = r.width || window.innerWidth || 1440;
+    state.vh = Math.min(r.height || window.innerHeight, window.innerHeight || r.height) || 810;
     // Pick the grid shape that holds every photo with no empty cells, then size the cells so
     // one full repeat is always wider and taller than the screen: the same photo never shows twice.
     var shape = null;
@@ -57,7 +57,7 @@
       if (!shape || score < shape.score) shape = { score: score, c: c, r: rr, p: p };
     }
     if (!shape) shape = { c: 2, r: 2, p: Math.max(state.vw, state.vh) };
-    var cols = shape.c, rows = shape.r, pitch = Math.round(shape.p), cell = Math.round(pitch / 1.375), N = cols * rows;
+    var cols = shape.c, rows = shape.r, pitch = Math.round(shape.p), cell = Math.round(pitch / (state.vw < 720 ? 1.12 : 1.375)), N = cols * rows;
     var key = cols + 'x' + rows + 'x' + n;
     if (!gridCache || gridCache.key !== key) {
       // Spread the photos so the same client never sits next to itself.
@@ -149,7 +149,20 @@
     if (t) setHover(t.dataset.id, t._p);
   });
   block.addEventListener('focusout', function () { setHover(null); });
-  block.addEventListener('click', function (e) { if (moved) e.preventDefault(); });
+  // Touch: first tap shows the credit, a second tap on the same photo opens it.
+  var lastPointer = 'mouse';
+  wall.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
+  block.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); return; }
+    var t = e.target.closest('.sw-tile');
+    if (!t || lastPointer === 'mouse') return;
+    if (t.dataset.armed !== '1') {
+      e.preventDefault();
+      block.querySelectorAll('.sw-tile[data-armed]').forEach(function (x) { x.removeAttribute('data-armed'); });
+      t.dataset.armed = '1';
+      setHover(t.dataset.id, t._p);
+    }
+  });
 
   function render() {
     var L = layout;
@@ -250,7 +263,14 @@
   };
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
+  var remeasure = function () {
+    var r = wall.getBoundingClientRect();
+    var w = r.width || window.innerWidth, h = Math.min(r.height || window.innerHeight, window.innerHeight || r.height);
+    if (Math.abs(w - state.vw) > 1 || Math.abs(h - state.vh) > 1) { measure(); render(); }
+  };
   window.addEventListener('resize', function () { measure(); render(); });
+  window.addEventListener('load', remeasure);
+  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(wall);
 
   function goLive() { state.live = true; wall.classList.add('is-live'); }
 

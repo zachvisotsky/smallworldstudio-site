@@ -41,6 +41,7 @@ body.sw-template-index{overflow:hidden;overscroll-behavior:none}
   .sw-wall-nav{right:80px;gap:12px;font-size:11px}
   .sw-wall-brand svg{width:40px;height:33px}
   .sw-wall-hint{display:none}
+  .sw-wall-info{left:12px;right:12px;bottom:48px;padding:10px 12px;background:var(--sw-bg)}
 }
 @media (max-width:520px){
   .sw-wall-nav{top:58px;left:24px;right:auto}
