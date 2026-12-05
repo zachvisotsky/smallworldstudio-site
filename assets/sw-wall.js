@@ -256,7 +256,12 @@
 
   // Intro: the logo in white over key images flickering on black, then into the wall.
   var frames = wall.querySelectorAll('[data-frame]');
-  var total = Math.round(cfg.intro / 90);
+  var nF = frames.length;
+  var gcdI = function (x, y) { return y ? gcdI(y, x % y) : x; };
+  var step = Math.max(1, Math.round(nF * 0.38));
+  while (nF && gcdI(step, nF) !== 1) step++;
+  // every wall photo exactly once, with a black beat after every four
+  var total = cfg.intro ? nF + Math.floor((nF - 1) / 4) : 0;
   if (reduce || !frames.length || total === 0) {
     setTimeout(goLive, reduce ? 0 : 600);
   } else {
@@ -264,7 +269,7 @@
     var show = function () {
       var blank = f % 5 === 4;
       var shown = f - Math.floor((f + 1) / 5);
-      var cur = blank ? -1 : (shown * 5) % frames.length;
+      var cur = blank || shown >= nF ? -1 : (shown * step) % nF;
       frames.forEach(function (im, i) { im.classList.toggle('is-on', i === cur); });
     };
     show();
