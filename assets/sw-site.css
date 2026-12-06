@@ -43,7 +43,7 @@ html.sw-is-dark .sw-knob{transform:translateX(20px)}
 .sw-hero-h{margin:0;max-width:1200px;font-size:68px;line-height:1;letter-spacing:-.03em;font-weight:600}
 .sw-eyebrow{margin:0 0 24px;font:500 12px/1.4 var(--sw-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sw-muted)}
 .sw-reel{position:relative;width:100%;aspect-ratio:16/9;background:#111;overflow:hidden}
-.sw-reel video,.sw-reel img{display:block;width:100%;height:100%;object-fit:cover}
+.sw-reel video,.sw-reel img{display:block;width:100%;height:100%;object-fit:contain;background:#111}
 .sw-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--sw-ink)}
 .sw-split-l{padding:28px 40px 0 0;border-right:1px solid var(--sw-ink)}
 .sw-split-r{padding:28px 0 0 40px}
